@@ -1,0 +1,117 @@
+@page "/admin/events"
+@layout AdminLayout
+@inject EventService EventService
+@using EventEase.Components.Admin
+@using EventEase.Models
+@using EventEase.Services
+
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Manage Events</h1>
+    <button @onclick="OpenCreateModal" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+        <span>+</span> Add Event
+    </button>
+</div>
+
+<div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+    <table class="w-full text-left">
+        <thead class="bg-slate-900 text-slate-400 uppercase text-xs">
+            <tr>
+                <th class="p-4">Event Name</th>
+                <th class="p-4">Date</th>
+                <th class="p-4">Location</th>
+                <th class="p-4 text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-700">
+            @foreach (var evt in _events)
+            {
+                <tr class="hover:bg-slate-700/50 transition">
+                    <td class="p-4 font-medium text-white">@evt.Name</td>
+                    <td class="p-4 text-slate-300">@evt.Date.ToShortDateString()</td>
+                    <td class="p-4 text-slate-300">@evt.Location</td>
+                    <td class="p-4 text-right space-x-2">
+                        <button @onclick="() => OpenEditModal(evt)" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Edit</button>
+                        <button @onclick="() => OpenDeleteModal(evt)" class="text-red-400 hover:text-red-300 text-sm font-medium">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<EventEditorModal 
+    IsOpen="@_isEditorModalOpen" 
+    EventToEdit="@_eventToEdit"
+    OnSave="@HandleEventSaved" 
+    OnCancel="@CloseEditorModal" />
+
+<DeleteEventConfirmation 
+    IsOpen="@_isDeleteModalOpen"
+    EventId="@_eventToDeleteId"
+    EventName="@_eventToDeleteName"
+    OnDelete="@HandleEventDeleted"
+    OnCancel="@CloseDeleteModal" />
+
+@code {
+    private List<EventModel> _events = [];
+    private EventModel? _eventToEdit;
+    private bool _isEditorModalOpen;
+    private bool _isDeleteModalOpen;
+    private int _eventToDeleteId;
+    private string _eventToDeleteName = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _events = await EventService.GetEventsAsync();
+        _events = _events.OrderByDescending(e => e.Date).ToList(); 
+    }
+
+    private void OpenCreateModal()
+    {
+        _eventToEdit = null;
+        _isEditorModalOpen = true;
+    }
+
+    private void OpenEditModal(EventModel evt)
+    {
+        _eventToEdit = evt;
+        _isEditorModalOpen = true;
+    }
+
+    void CloseEditorModal()
+    {
+        _isEditorModalOpen = false;
+        _eventToEdit = null;
+    }
+
+    private async Task HandleEventSaved()
+    {
+        await LoadData();
+        CloseEditorModal();
+    }
+
+    private void OpenDeleteModal(EventModel evt)
+    {
+        _eventToDeleteId = evt.Id;
+        _eventToDeleteName = evt.Name;
+        _isDeleteModalOpen = true;
+    }
+
+    private void CloseDeleteModal()
+    {
+        _isDeleteModalOpen = false;
+        _eventToDeleteId = 0;
+        _eventToDeleteName = string.Empty;
+    }
+
+    private async Task HandleEventDeleted()
+    {
+        await LoadData();
+        CloseDeleteModal();
+    }
+}

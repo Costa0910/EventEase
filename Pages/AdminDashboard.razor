@@ -1,0 +1,62 @@
+@page "/admin"
+@using EventEase.Models
+@using EventEase.Services
+@layout AdminLayout
+@inject EventService EventService
+@inject RegistrationService RegistrationService
+
+<h1 class="text-3xl font-bold mb-8">Dashboard Overview</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-slate-400 text-sm font-medium uppercase">Total Events</p>
+                <h3 class="text-4xl font-bold text-white mt-2">@_events.Count</h3>
+            </div>
+            <span class="text-3xl">📅</span>
+        </div>
+    </div>
+
+    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-slate-400 text-sm font-medium uppercase">Total Registrations</p>
+                <h3 class="text-4xl font-bold text-white mt-2">@_registrations.Count</h3>
+            </div>
+            <span class="text-3xl">📝</span>
+        </div>
+    </div>
+
+    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700 shadow-lg">
+        <div class="flex justify-between items-start">
+            <div>
+                <p class="text-slate-400 text-sm font-medium uppercase">Total Check-ins</p>
+                <h3 class="text-4xl font-bold text-white mt-2">0</h3> </div>
+            <span class="text-3xl">✅</span>
+        </div>
+    </div>
+</div>
+
+<div class="bg-slate-900 rounded-xl border border-slate-800 p-6">
+    <h3 class="text-xl font-bold mb-4">Quick Actions</h3>
+    <div class="flex gap-4">
+        <a href="/admin/events" class="bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 rounded-lg font-medium transition">
+            Manage Events
+        </a>
+        <button class="bg-red-600/20 text-red-400 hover:bg-red-600/30 border border-red-900 px-4 py-2 rounded-lg font-medium transition">
+            Reset All Data
+        </button>
+    </div>
+</div>
+
+@code {
+    private List<EventModel> _events = [];
+    private List<RegistrationModel> _registrations = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _events = await EventService.GetEventsAsync();
+        _registrations = await RegistrationService.GetRegistrationsAsync();
+    }
+}

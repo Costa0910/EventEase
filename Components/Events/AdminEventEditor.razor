@@ -1,0 +1,62 @@
+@using EventEase.Models
+<EditForm Model="Model" OnValidSubmit="HandleSubmit">
+    <DataAnnotationsValidator/>
+    <ValidationSummary class="text-red-400 mb-4 text-sm"/>
+
+    <div class="space-y-4">
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">Event Name</label>
+            <InputText @bind-Value="Model.Name"
+                       class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:border-sky-500 outline-none"/>
+            <validationMessage for="@(() => Model.Name)" class="text-red-400 text-sm mt-1"/>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">Date</label>
+                <InputDate @bind-Value="Model.Date"
+                           class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:border-sky-500 outline-none"/>
+                <validationMessage for="@(() => Model.Date)" class="text-red-400 text-sm mt-1"/>
+            </div>
+            <div>
+                <label class="block text-sm text-slate-400 mb-1">Category</label>
+                <InputText @bind-Value="Model.Category"
+                           class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:border-sky-500 outline-none"/>
+                <validationMessage for="@(() => Model.Category)" class="text-red-400 text-sm mt-1"/>
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">Location</label>
+            <InputText @bind-Value="Model.Location"
+                       class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:border-sky-500 outline-none"/>
+            <ValidationMessage for="@(() => Model.Location)" class="text-red-400 text-sm mt-1"/>
+        </div>
+
+        <div>
+            <label class="block text-sm text-slate-400 mb-1">Description</label>
+            <InputTextArea @bind-Value="Model.Description" rows="4"
+                           class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white focus:border-sky-500 outline-none"/>
+            <ValidationMessage for="@(() => Model.Description)" class="text-red-400 text-sm mt-1"/>
+        </div>
+    </div>
+
+    <div class="flex justify-end gap-3 mt-8 pt-4 border-t border-slate-800">
+        <button type="button" @onclick="OnCancel" class="px-4 py-2 rounded text-slate-300 hover:bg-slate-800">Cancel
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-sky-600 text-white hover:bg-sky-500 font-medium">Save Event
+        </button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public required EventModel Model { get; set; }
+    [Parameter] public EventCallback OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private async Task HandleSubmit()
+    {
+        await OnSave.InvokeAsync();
+    }
+
+}
