@@ -1,9 +1,11 @@
 @page "/admin/events"
+@layout AdminLayout
+@inject EventService EventService
 @using EventEase.Components.Admin
 @using EventEase.Models
 @using EventEase.Services
-@layout AdminLayout
-@inject EventService EventService
+
+<PageTitle>Manage Events - EventEase Admin</PageTitle>
 
 <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold">Manage Events</h1>

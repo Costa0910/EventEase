@@ -1,10 +1,12 @@
 @page "/admin/attendance"
+@layout AdminLayout
 @using EventEase.Models
 @using EventEase.Services
-@layout AdminLayout
 @inject EventService EventService
 @inject RegistrationService RegistrationService
 @inject AttendanceService AttendanceService
+
+<PageTitle>Manage Attendance - EventEase Admin</PageTitle>
 
 <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold">Attendance Management</h1>
@@ -113,4 +115,3 @@
     }
 
 }
-

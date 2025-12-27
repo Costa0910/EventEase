@@ -1,7 +1,9 @@
+@using EventEase.Components.Admin
 @using EventEase.Services
 @inherits LayoutComponentBase
 @inject StateContainer State
 
+<AdminGuard>
 <div data-theme="@State.CurrentUserProfile.PreferredTheme" class="min-h-screen bg-[var(--bg)] text-[var(--text)] font-sans flex">
     <aside class="w-64 bg-[var(--surface)] border-r border-[var(--border)] hidden md:block fixed h-full">
         <AdminMenu />
@@ -17,4 +19,4 @@
         </div>
     </main>
 </div>
-
+</AdminGuard>

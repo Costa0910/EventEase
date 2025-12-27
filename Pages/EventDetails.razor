@@ -5,6 +5,9 @@
 @inject EventService EventService
 @inject RegistrationService RegistrationService
 @inject ToastService ToastService
+@inject UserProfileService UserProfileService
+
+<PageTitle>@(_evt?.Name ?? "Event Details") - EventEase</PageTitle>
 
 @if (_evt == null)
 {
@@ -37,27 +40,33 @@ else
 
 <Modal IsOpen="@_isRegisterOpen" Title="@($"Register for {_evt?.Name ?? "this event"}")" OnClose="@CloseRegisterModal">
     <EditForm Model="_registration" OnValidSubmit="HandleRegistration">
-        <DataAnnotationsValidator />
+        <DataAnnotationsValidator/>
         <div class="space-y-4">
             <div>
                 <label class="block text-sm text-slate-400 mb-1">Full Name</label>
-                <InputText @bind-Value="_registration.FullName" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white" />
-                <ValidationMessage For="@(() => _registration.FullName)" class="text-red-500 text-sm" />
+                <InputText @bind-Value="_registration.FullName"
+                           class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
+                <ValidationMessage For="@(() => _registration.FullName)" class="text-red-500 text-sm"/>
             </div>
             <div>
                 <label class="block text-sm text-slate-400 mb-1">Email</label>
-                <InputText @bind-Value="_registration.Email" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white" />
-                <ValidationMessage For="@(() => _registration.Email)" class="text-red-500 text-sm" />
+                <InputText @bind-Value="_registration.Email"
+                           class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
+                <ValidationMessage For="@(() => _registration.Email)" class="text-red-500 text-sm"/>
             </div>
             <div>
                 <label class="block text-sm text-slate-400 mb-1">Number of Attendees</label>
-                <InputNumber @bind-Value="_registration.NumberOfAttendees" min="1" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white" />
-                <ValidationMessage For="@(() => _registration.NumberOfAttendees)" class="text-red-500 text-sm" />
+                <InputNumber @bind-Value="_registration.NumberOfAttendees" min="1"
+                             class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
+                <ValidationMessage For="@(() => _registration.NumberOfAttendees)" class="text-red-500 text-sm"/>
             </div>
         </div>
         <div class="flex justify-end gap-3 mt-6">
-            <button type="button" @onclick="CloseRegisterModal" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg">Cancel</button>
-            <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-lg">Confirm</button>
+            <button type="button" @onclick="CloseRegisterModal"
+                    class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg">Cancel
+            </button>
+            <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-lg">Confirm
+            </button>
         </div>
     </EditForm>
 </Modal>
@@ -73,6 +82,12 @@ else
     {
         _evt = await EventService.GetEventByIdAsync(Id);
         ResetRegistration();
+        var profile = await UserProfileService.GetProfileAsync();
+        if (!string.IsNullOrEmpty(profile.Email))
+        {
+            _registration.FullName = profile.FullName;
+            _registration.Email = profile.Email;
+        }
     }
 
     private void OpenRegisterModal()
@@ -109,4 +124,5 @@ else
         ToastService.ShowSuccess("Registered", $"You are registered for {_evt.Name}.");
         CloseRegisterModal();
     }
+
 }

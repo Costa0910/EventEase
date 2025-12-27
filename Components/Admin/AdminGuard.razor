@@ -1,0 +1,61 @@
+@using EventEase.Services
+@inject LocalStorageService Storage
+@inject NavigationManager Nav
+
+@if (_isAuthorized)
+{
+    @ChildContent
+}
+else
+{
+    <div class="fixed inset-0 flex items-center justify-center bg-slate-950 z-50">
+        <div class="bg-slate-900 p-8 rounded-xl border border-slate-700 shadow-2xl max-w-sm w-full text-center">
+            <h2 class="text-2xl font-bold mb-2 text-red-500">Restricted Area</h2>
+            <p class="text-slate-400 mb-6">Enter Admin PIN to continue.</p>
+            
+            <form @onsubmit="CheckPin">
+                <input type="password" 
+                       @bind="_pinInput" 
+                       class="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-center text-white text-xl tracking-widest mb-4 focus:border-red-500 outline-none" 
+                       placeholder="••••" 
+                       maxlength="4" />
+                
+                <button class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-lg">
+                    Unlock Admin
+                </button>
+            </form>
+            
+            <button @onclick='() => Nav.NavigateTo("/")' class="mt-4 text-slate-500 hover:text-white text-sm underline">
+                Return to Safety
+            </button>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public required RenderFragment ChildContent { get; set; }
+    
+    private bool _isAuthorized;
+    private string _pinInput = "";
+    
+    private const string DefaultPin = "1234"; 
+
+    protected override async Task OnInitializedAsync()
+    {
+        var sessionAuth = await Storage.GetItemAsync<bool>("admin_session");
+        if (sessionAuth) _isAuthorized = true;
+    }
+
+    private async Task CheckPin()
+    {
+        if (_pinInput == DefaultPin)
+        {
+            _isAuthorized = true;
+            await Storage.SetItemAsync("admin_session", true);
+        }
+        else
+        {
+            _pinInput = "";
+        }
+    }
+}

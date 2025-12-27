@@ -2,7 +2,7 @@ using EventEase.Models;
 
 namespace EventEase.Services;
 
-public class RegistrationService(LocalStorageService storage)
+public class RegistrationService(LocalStorageService storage, UserProfileService profileService)
 {
     private const string Key = "eventease_registrations";
 
@@ -32,6 +32,21 @@ public class RegistrationService(LocalStorageService storage)
 
         currentList.Add(registration);
         await storage.SetItemAsync(Key, currentList);
+        
+        var profile = await profileService.GetProfileAsync();
+        
+        if (!profile.RegistrationHistory.Contains(registration.RegistrationId))
+        {
+            profile.RegistrationHistory.Add(registration.RegistrationId);
+            
+            if (string.IsNullOrEmpty(profile.Email))
+            {
+                profile.FullName = registration.FullName;
+                profile.Email = registration.Email;
+            }
+
+            await profileService.SaveProfileAsync(profile);
+        }
 
         //TODO Note: Logic to initialize an empty AttendanceModel entry could also happen here,
         // or purely within the AttendanceService when it scans registrations.

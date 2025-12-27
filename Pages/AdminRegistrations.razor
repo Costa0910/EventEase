@@ -1,10 +1,12 @@
 @page "/admin/registrations"
-@using EventEase.Components.Shared
-@using EventEase.Models
-@using EventEase.Services
 @layout AdminLayout
 @inject RegistrationService RegistrationService
 @inject EventService EventService
+@using EventEase.Components.Shared
+@using EventEase.Models
+@using EventEase.Services
+
+<PageTitle>Manage Registrations - EventEase Admin</PageTitle>
 
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
     <h1 class="text-2xl font-bold">Manage Registrations</h1>

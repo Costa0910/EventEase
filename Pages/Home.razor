@@ -1,7 +1,111 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>EventEase - Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="space-y-8">
+    <section class="text-center py-12">
+        <h1 class="text-5xl font-bold mb-4 text-[var(--accent)]">Welcome to EventEase</h1>
+        <p class="text-xl text-[var(--muted)] max-w-2xl mx-auto">
+            Your complete event management solution for organizing, registering, and tracking attendance at events.
+        </p>
+    </section>
 
-Welcome to your new app.
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card-surface p-6 rounded-xl transition-transform hover:scale-105">
+            <div class="text-4xl mb-3">📅</div>
+            <h3 class="text-xl font-bold mb-2">Browse Events</h3>
+            <p class="text-[var(--muted)] text-sm mb-4">
+                Explore upcoming events, filter by category and location, and find events that interest you.
+            </p>
+            <a href="/events" class="text-[var(--accent)] hover:underline font-medium">View Events →</a>
+        </div>
+
+        <div class="card-surface p-6 rounded-xl transition-transform hover:scale-105">
+            <div class="text-4xl mb-3">📝</div>
+            <h3 class="text-xl font-bold mb-2">Register Easily</h3>
+            <p class="text-[var(--muted)] text-sm mb-4">
+                Quick and simple registration process. Register for events directly from the event details page.
+            </p>
+            <a href="/events" class="text-[var(--accent)] hover:underline font-medium">Get Started →</a>
+        </div>
+
+        <div class="card-surface p-6 rounded-xl transition-transform hover:scale-105">
+            <div class="text-4xl mb-3">✅</div>
+            <h3 class="text-xl font-bold mb-2">Track Attendance</h3>
+            <p class="text-[var(--muted)] text-sm mb-4">
+                Check in at events and track your attendance history all in one place.
+            </p>
+            <a href="/attendance" class="text-[var(--accent)] hover:underline font-medium">View Attendance →</a>
+        </div>
+    </div>
+
+    <section class="card-surface p-8 rounded-xl">
+        <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+            <span>🎯</span> Features
+        </h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">Real-time event listings with 200+ sample events</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">Advanced filtering by category and location</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">In-page registration with validation</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">Attendance tracking and check-in system</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">User profiles with saved events</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">Light/Dark/System theme support</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">Toast notifications for user feedback</span>
+            </li>
+            <li class="flex items-start gap-2">
+                <span class="text-green-500">✓</span>
+                <span class="text-[var(--muted)]">Responsive design for all devices</span>
+            </li>
+        </ul>
+    </section>
+
+    <section class="card-surface p-8 rounded-xl border-2 border-[var(--accent)]">
+        <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+            <span>🔐</span> Admin Access
+        </h2>
+        <div class="space-y-3">
+            <p class="text-[var(--muted)]">
+                Event organizers can access the admin panel to manage events, registrations, and attendance.
+            </p>
+            <div class="bg-[var(--surface)] p-4 rounded-lg border border-[var(--border)]">
+                <p class="font-medium mb-2">To access the admin section:</p>
+                <ol class="list-decimal list-inside space-y-1 text-[var(--muted)]">
+                    <li>Navigate to <a href="/admin" class="text-[var(--accent)] hover:underline font-mono">/admin</a></li>
+                    <li>Enter PIN: <span class="font-mono bg-[var(--accent)] text-[var(--accent-contrast)] px-2 py-1 rounded">1234</span></li>
+                    <li>Manage events, registrations, and attendance</li>
+                </ol>
+            </div>
+            <div class="flex gap-3 mt-4">
+                <a href="/admin" class="bg-[var(--accent)] hover:opacity-90 text-[var(--accent-contrast)] px-6 py-3 rounded-lg font-semibold transition">
+                    Go to Admin Panel
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-center py-6">
+        <p class="text-[var(--muted)] text-sm">
+            Built with Blazor WebAssembly • All data stored locally in your browser
+        </p>
+    </section>
+</div>
