@@ -1,0 +1,109 @@
+@page "/admin/tools"
+@using EventEase.Services
+@layout AdminLayout
+@inject LocalStorageService LocalStorage
+@inject ToastService ToastService
+@inject NavigationManager Nav
+@inject IJSRuntime Js
+
+<div class="max-w-3xl">
+    <h1 class="text-2xl font-bold mb-6">System Tools</h1>
+    <p class="text-slate-400 mb-8">
+        Manage local data storage. Use these tools to reset the application state for testing or demos.
+        <br />
+        <span class="text-yellow-500 font-bold">Warning: These actions are irreversible.</span>
+    </p>
+
+    <div class="bg-red-900/10 border border-red-800/50 rounded-xl overflow-hidden mb-8">
+        <div class="bg-red-900/20 px-6 py-4 border-b border-red-800/50 flex items-center gap-3">
+            <span class="text-2xl">⚠️</span>
+            <h2 class="text-lg font-bold text-red-200">Danger Zone</h2>
+        </div>
+        
+        <div class="p-6 space-y-6">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h3 class="font-bold text-white">Wipe Registrations & Attendance</h3>
+                    <p class="text-sm text-slate-400">Removes all participant data but keeps events and settings.</p>
+                </div>
+                <button @onclick="WipeRegistrations" class="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-lg font-medium border border-red-500 shadow-lg shadow-red-900/20">
+                    Clear Participant Data
+                </button>
+            </div>
+
+            <hr class="border-red-800/30" />
+
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h3 class="font-bold text-white">Factory Reset</h3>
+                    <p class="text-sm text-slate-400">Wipes ALL local storage (Events, Profiles, Settings) and reloads the app.</p>
+                </div>
+                <button @onclick="FactoryReset" class="bg-transparent border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                    Reset Application
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-700">
+            <h2 class="text-lg font-bold text-sky-400">Data Restoration</h2>
+        </div>
+        <div class="p-6">
+             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h3 class="font-bold text-white">Restore Sample Events</h3>
+                    <p class="text-sm text-slate-400">If you deleted all events, this restores the default JSON set.</p>
+                </div>
+                <button @onclick="RestoreEvents" class="bg-sky-700 hover:bg-sky-600 text-white px-4 py-2 rounded-lg font-medium">
+                    Load Sample Data
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private const string KeyEvents = "eventease_events";
+    private const string KeyRegistrations = "eventease_registrations";
+    private const string KeyAttendance = "eventease_attendance";
+    private const string KeyProfile = "eventease_user_profile";
+    private const string KeyAdmin = "eventease_admin_settings";
+
+    private async Task WipeRegistrations()
+    {
+        bool confirm = await Js.InvokeAsync<bool>("confirm", "Are you sure? This will delete all registration and attendance history.");
+        if (confirm)
+        {
+            await LocalStorage.RemoveItemAsync(KeyRegistrations);
+            await LocalStorage.RemoveItemAsync(KeyAttendance);
+            ToastService.ShowSuccess("Participant data cleared.");
+            Nav.NavigateTo("/admin/dashboard", forceLoad: true);
+        }
+    }
+
+    private async Task FactoryReset()
+    {
+        var confirm = await Js.InvokeAsync<bool>("confirm", "This will delete EVERYTHING and reset the app to its initial state. Continue?");
+        if (confirm)
+        {
+            await LocalStorage.RemoveItemAsync(KeyEvents);
+            await LocalStorage.RemoveItemAsync(KeyRegistrations);
+            await LocalStorage.RemoveItemAsync(KeyAttendance);
+            await LocalStorage.RemoveItemAsync(KeyProfile);
+            await LocalStorage.RemoveItemAsync(KeyAdmin);
+            
+            // Force reload to re-seed data from JSON on startup
+            Nav.NavigateTo("/admin/dashboard", forceLoad: true);
+        }
+    }
+
+    private async Task RestoreEvents()
+    {
+        // Simply removing the key will force EventService to re-fetch from JSON on next load
+        await LocalStorage.RemoveItemAsync(KeyEvents);
+        ToastService.ShowInfo("Events key cleared","Reloading sample data...");
+        Nav.NavigateTo("/admin/dashboard", forceLoad: true);
+    }
+}
