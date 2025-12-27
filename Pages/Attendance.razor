@@ -32,42 +32,44 @@
             {
                 <table class="w-full text-left">
                     <thead class="bg-slate-900 text-slate-400 text-xs uppercase">
-                        <tr>
-                            <th class="p-4">Attendee</th>
-                            <th class="p-4">Email</th>
-                            <th class="p-4 text-center">Status</th>
-                            <th class="p-4 text-right">Action</th>
-                        </tr>
+                    <tr>
+                        <th class="p-4">Attendee</th>
+                        <th class="p-4">Email</th>
+                        <th class="p-4 text-center">Status</th>
+                        <th class="p-4 text-right">Action</th>
+                    </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-700">
-                        @foreach (var reg in FilteredRegistrations)
-                        {
-                            var isPresent = IsCheckedIn(reg.RegistrationId);
-                            <tr class="@(isPresent ? "bg-green-900/10" : "") transition">
-                                <td class="p-4 font-medium text-white">@reg.FullName</td>
-                                <td class="p-4 text-slate-400">@reg.Email</td>
-                                <td class="p-4 text-center">
-                                    @if (isPresent)
-                                    {
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    @foreach (var reg in FilteredRegistrations)
+                    {
+                        var isPresent = IsCheckedIn(reg.RegistrationId);
+                        <tr class="@(isPresent ? "bg-green-900/10" : "") transition">
+                            <td class="p-4 font-medium text-white">@reg.FullName</td>
+                            <td class="p-4 text-slate-400">@reg.Email</td>
+                            <td class="p-4 text-center">
+                                @if (isPresent)
+                                {
+                                    <span
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
                                             Present
                                         </span>
-                                    }
-                                    else
-                                    {
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800">
+                                }
+                                else
+                                {
+                                    <span
+                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800">
                                             Absent
                                         </span>
-                                    }
-                                </td>
-                                <td class="p-4 text-right">
-                                    <button @onclick="() => ToggleAttendance(reg)" 
-                                            class="px-4 py-2 rounded-lg text-sm font-bold transition-colors @(isPresent ? "bg-red-500/20 text-red-400 hover:bg-red-500/30" : "bg-green-600 hover:bg-green-500 text-white")">
-                                        @(isPresent ? "Mark Absent" : "Check In")
-                                    </button>
-                                </td>
-                            </tr>
-                        }
+                                }
+                            </td>
+                            <td class="p-4 text-right">
+                                <button @onclick="() => ToggleAttendance(reg)"
+                                        class="px-4 py-2 rounded-lg text-sm font-bold transition-colors @(isPresent ? "bg-red-500/20 text-red-400 hover:bg-red-500/30" : "bg-green-600 hover:bg-green-500 text-white")">
+                                    @(isPresent ? "Mark Absent" : "Check In")
+                                </button>
+                            </td>
+                        </tr>
+                    }
                     </tbody>
                 </table>
             }
@@ -79,18 +81,17 @@
     private List<EventModel> _events = [];
     private List<RegistrationModel> _allRegistrations = [];
     private List<AttendanceModel> _attendanceRecords = [];
-    
-    private int _selectedEventId;
-    private int SelectedEventId 
+
+    private int SelectedEventId
     {
-        get => _selectedEventId;
-        set => _selectedEventId = value;
+        get;
+        set;
         // No explicit refresh needed as filteredRegistrations is a computed property logic
         // but in Blazor standard binding, we just let the UI re-render.
     }
 
     // Filter registrations based on the selected dropdown
-    private IEnumerable<RegistrationModel> FilteredRegistrations => 
+    private IEnumerable<RegistrationModel> FilteredRegistrations =>
         _allRegistrations.Where(r => r.EventId == SelectedEventId);
 
     protected override async Task OnInitializedAsync()
@@ -110,8 +111,9 @@
     {
         // Call Service to toggle logic
         await AttendanceService.TogglePresenceAsync(reg.RegistrationId, reg.EventId);
-        
+
         // Refresh local list to update UI instantly
         _attendanceRecords = await AttendanceService.GetAllAsync();
     }
+
 }
