@@ -1,0 +1,35 @@
+@using EventEase.Components.Shared
+@using EventEase.Services
+@inject EventService EventService
+
+<Modal IsOpen="IsOpen" Title="Confirm Delete" OnClose="@OnCancel">
+    <div class="space-y-4">
+        <p class="text-slate-300">
+            Are you sure you want to delete <strong class="text-white">"@EventName"</strong>?
+        </p>
+        <p class="text-sm text-slate-400">This action cannot be undone.</p>
+        <div class="flex justify-end gap-3 mt-6">
+            <button @onclick="OnCancel" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">
+                Cancel
+            </button>
+            <button @onclick="HandleDelete" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg transition">
+                Delete Event
+            </button>
+        </div>
+    </div>
+</Modal>
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public int EventId { get; set; }
+    [Parameter] public string EventName { get; set; } = string.Empty;
+    [Parameter] public EventCallback OnDelete { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private async Task HandleDelete()
+    {
+        await EventService.DeleteEventAsync(EventId);
+        await OnDelete.InvokeAsync();
+    }
+}
+
