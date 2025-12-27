@@ -8,7 +8,7 @@ A modern, full-featured event management system built with **Blazor WebAssembly*
 
 ## 📸 Screenshot
 
-![EventEase Home Page](EventEase/wwwroot/Screenshot%202025-12-27%20at%2022.16.43.png)
+![EventEase Home Page](wwwroot/Screenshot%202025-12-27%20at%2022.16.43.png)
 
 ## ✨ Features
 
@@ -54,7 +54,7 @@ A modern, full-featured event management system built with **Blazor WebAssembly*
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/EventEase.git
+   git clone https://github.com/Costa0910/EventEase.git
    cd EventEase
    ```
 
