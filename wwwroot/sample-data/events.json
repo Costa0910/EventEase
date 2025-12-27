@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 1,
+    "name": "Blazor Workshop 2025",
+    "description": "Learn Blazor WebAssembly from scratch.",
+    "date": "2025-06-15T09:00:00",
+    "location": "Tech Hub, Lisbon",
+    "category": "Education",
+    "isFeatured": true
+  },
+  {
+    "id": 2,
+    "name": "Community Meetup",
+    "description": "Networking for local developers.",
+    "date": "2025-07-20T18:00:00",
+    "location": "Downtown Cafe",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 3,
+    "name": "Annual Tech Conference",
+    "description": "Explore the latest in technology and innovation.",
+    "date": "2025-09-10T10:00:00",
+    "location": "Convention Center, Berlin",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 4,
+    "name": "Startup Pitch Night",
+    "description": "Pitch your startup idea to investors.",
+    "date": "2025-08-05T19:00:00",
+    "location": "Innovation Hub, New York",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 5,
+    "name": "C# Advanced Programming",
+    "description": "Deep dive into advanced C# concepts and patterns.",
+    "date": "2025-07-08T10:00:00",
+    "location": "Tech Hub, London",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 6,
+    "name": "Web Development Summit",
+    "description": "Latest trends in web development.",
+    "date": "2025-08-12T09:00:00",
+    "location": "Convention Center, San Francisco",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 7,
+    "name": "AI & Machine Learning Expo",
+    "description": "Discover cutting-edge AI and ML technologies.",
+    "date": "2025-09-20T10:00:00",
+    "location": "Exhibition Center, Tokyo",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 8,
+    "name": "DevOps Workshop",
+    "description": "Master modern DevOps practices.",
+    "date": "2025-07-15T14:00:00",
+    "location": "Tech Center, Austin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 9,
+    "name": "Cloud Architecture Forum",
+    "description": "Discuss enterprise cloud solutions.",
+    "date": "2025-08-22T16:00:00",
+    "location": "Corporate Park, Seattle",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 10,
+    "name": "Mobile App Development Summit",
+    "description": "Latest in mobile development frameworks.",
+    "date": "2025-09-05T09:00:00",
+    "location": "Innovation Hub, Toronto",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 11,
+    "name": "Data Science Bootcamp",
+    "description": "Intensive data science training program.",
+    "date": "2025-07-22T09:00:00",
+    "location": "Training Center, Boston",
+    "category": "Education",
+    "isFeatured": true
+  },
+  {
+    "id": 12,
+    "name": "Cybersecurity Workshop",
+    "description": "Learn best practices in cybersecurity.",
+    "date": "2025-08-08T10:00:00",
+    "location": "Security Hub, Singapore",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 13,
+    "name": "Startup Accelerator Demo Day",
+    "description": "Meet innovative startups and investors.",
+    "date": "2025-09-15T18:00:00",
+    "location": "Tech Ecosystem, Berlin",
+    "category": "Business",
+    "isFeatured": true
+  },
+  {
+    "id": 14,
+    "name": "Software Architecture Masterclass",
+    "description": "Design scalable software systems.",
+    "date": "2025-07-29T10:00:00",
+    "location": "Tech Academy, Chicago",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 15,
+    "name": "Digital Marketing Conference",
+    "description": "Strategies for digital marketing success.",
+    "date": "2025-08-18T09:00:00",
+    "location": "Business Center, Los Angeles",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 16,
+    "name": "React Fundamentals Course",
+    "description": "Build dynamic web apps with React.",
+    "date": "2025-07-10T14:00:00",
+    "location": "Dev Studio, Paris",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 17,
+    "name": "Enterprise Solutions Expo",
+    "description": "B2B technology solutions showcase.",
+    "date": "2025-09-25T10:00:00",
+    "location": "Convention Center, Dubai",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 18,
+    "name": "UI/UX Design Workshop",
+    "description": "Create beautiful user experiences.",
+    "date": "2025-08-01T10:00:00",
+    "location": "Design Studio, Amsterdam",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 19,
+    "name": "Blockchain & Crypto Summit",
+    "description": "Future of blockchain technology.",
+    "date": "2025-09-18T10:00:00",
+    "location": "Crypto Hub, Hong Kong",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 20,
+    "name": "Tech Leadership Forum",
+    "description": "Develop leadership skills in tech.",
+    "date": "2025-08-25T16:00:00",
+    "location": "Executive Center, Vancouver",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 21,
+    "name": "API Design Workshop",
+    "description": "Design RESTful and GraphQL APIs.",
+    "date": "2025-07-16T10:00:00",
+    "location": "Tech Hub, Stockholm",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 22,
+    "name": "IoT Innovation Summit",
+    "description": "Internet of Things applications and trends.",
+    "date": "2025-09-08T09:00:00",
+    "location": "Innovation Center, Munich",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 23,
+    "name": "Open Source Contribution Day",
+    "description": "Contribute to open source projects.",
+    "date": "2025-07-26T10:00:00",
+    "location": "Community Hub, Portland",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 24,
+    "name": "Agile & Scrum Certification",
+    "description": "Get certified in Agile methodologies.",
+    "date": "2025-08-14T09:00:00",
+    "location": "Training Center, Dublin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 25,
+    "name": "Women in Tech Conference",
+    "description": "Empower women in technology.",
+    "date": "2025-09-12T09:00:00",
+    "location": "Convention Center, Melbourne",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 26,
+    "name": "Database Performance Tuning",
+    "description": "Optimize database performance.",
+    "date": "2025-07-31T14:00:00",
+    "location": "Tech Center, Vienna",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 27,
+    "name": "Quantum Computing Workshop",
+    "description": "Introduction to quantum computing.",
+    "date": "2025-08-28T10:00:00",
+    "location": "Research Institute, Cambridge",
+    "category": "Education",
+    "isFeatured": true
+  },
+  {
+    "id": 28,
+    "name": "E-Commerce Summit",
+    "description": "Latest trends in online retail.",
+    "date": "2025-09-22T10:00:00",
+    "location": "Business Center, São Paulo",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 29,
+    "name": "Python Deep Dive",
+    "description": "Advanced Python programming techniques.",
+    "date": "2025-07-18T10:00:00",
+    "location": "Coding Center, Seattle",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 30,
+    "name": "Tech Industry Networking Lunch",
+    "description": "Connect with tech industry leaders.",
+    "date": "2025-08-06T12:00:00",
+    "location": "Downtown Restaurant, Denver",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 31,
+    "name": "Microservices Architecture",
+    "description": "Build scalable microservices.",
+    "date": "2025-07-23T14:00:00",
+    "location": "Tech Academy, Toronto",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 32,
+    "name": "Virtual Reality Expo",
+    "description": "VR and AR technology showcase.",
+    "date": "2025-09-28T10:00:00",
+    "location": "Experience Center, Seoul",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 33,
+    "name": "Tech Startup Meetup",
+    "description": "Network with startup founders.",
+    "date": "2025-08-02T18:00:00",
+    "location": "Co-working Space, Austin",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 34,
+    "name": "Kubernetes Administration",
+    "description": "Master Kubernetes for container orchestration.",
+    "date": "2025-07-24T09:00:00",
+    "location": "Cloud Center, San Francisco",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 35,
+    "name": "Fintech Innovation Forum",
+    "description": "Financial technology trends and innovation.",
+    "date": "2025-08-19T16:00:00",
+    "location": "Financial Hub, London",
+    "category": "Business",
+    "isFeatured": true
+  },
+  {
+    "id": 36,
+    "name": "Game Development Workshop",
+    "description": "Create games with Unity and Unreal.",
+    "date": "2025-07-20T10:00:00",
+    "location": "Game Studio, Los Angeles",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 37,
+    "name": "Sustainability in Tech",
+    "description": "Green technology and sustainable practices.",
+    "date": "2025-09-30T09:00:00",
+    "location": "Convention Center, Copenhagen",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 38,
+    "name": "JavaScript Framework Comparison",
+    "description": "Angular, Vue, React comparison and best practices.",
+    "date": "2025-08-11T14:00:00",
+    "location": "Dev Hub, Barcelona",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 39,
+    "name": "Tech Recruiter Roundtable",
+    "description": "Meet top tech recruiters and companies.",
+    "date": "2025-08-09T17:00:00",
+    "location": "Conference Room, Miami",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 40,
+    "name": "Serverless Computing Workshop",
+    "description": "Build serverless applications.",
+    "date": "2025-07-27T10:00:00",
+    "location": "Tech Center, Singapore",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 41,
+    "name": "Healthcare IT Solutions",
+    "description": "Technology solutions for healthcare.",
+    "date": "2025-09-19T10:00:00",
+    "location": "Medical Center, Phoenix",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 42,
+    "name": "TypeScript Masterclass",
+    "description": "Advanced TypeScript programming.",
+    "date": "2025-08-04T14:00:00",
+    "location": "Tech Studio, Portland",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 43,
+    "name": "Venture Capital Pitching Event",
+    "description": "Pitch to venture capitalists.",
+    "date": "2025-09-14T18:00:00",
+    "location": "Investment Hub, San Jose",
+    "category": "Business",
+    "isFeatured": true
+  },
+  {
+    "id": 44,
+    "name": "Data Privacy & Compliance",
+    "description": "GDPR and data protection strategies.",
+    "date": "2025-08-15T10:00:00",
+    "location": "Legal Center, Brussels",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 45,
+    "name": "Tech Diversity Initiative",
+    "description": "Promoting diversity in tech industry.",
+    "date": "2025-09-21T09:00:00",
+    "location": "Convention Center, Atlanta",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 46,
+    "name": "GraphQL Advanced Topics",
+    "description": "Advanced GraphQL API development.",
+    "date": "2025-07-21T14:00:00",
+    "location": "Dev Studio, Berlin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 47,
+    "name": "Enterprise Cloud Migration",
+    "description": "Migrate legacy systems to cloud.",
+    "date": "2025-08-29T10:00:00",
+    "location": "Cloud Center, Frankfurt",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 48,
+    "name": "Frontend Performance Optimization",
+    "description": "Speed up web applications.",
+    "date": "2025-07-17T14:00:00",
+    "location": "Web Lab, Amsterdam",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 49,
+    "name": "Artificial Intelligence Ethics",
+    "description": "Ethics and responsibility in AI.",
+    "date": "2025-09-26T10:00:00",
+    "location": "Research Institute, Oxford",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 50,
+    "name": "Tech Innovation Showcase",
+    "description": "Discover the latest tech innovations.",
+    "date": "2025-08-20T09:00:00",
+    "location": "Innovation Hub, Sydney",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 51,
+    "name": "Docker & Container Workshop",
+    "description": "Master Docker containerization.",
+    "date": "2025-07-28T10:00:00",
+    "location": "DevOps Center, Tokyo",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 52,
+    "name": "SaaS Business Model Bootcamp",
+    "description": "Build successful SaaS companies.",
+    "date": "2025-08-26T09:00:00",
+    "location": "Startup Hub, Tel Aviv",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 53,
+    "name": "Mobile Security Workshop",
+    "description": "Secure mobile application development.",
+    "date": "2025-07-30T10:00:00",
+    "location": "Security Hub, Moscow",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 54,
+    "name": "Tech Podcast Recording Session",
+    "description": "Record with top tech podcasters.",
+    "date": "2025-08-16T17:00:00",
+    "location": "Studio, New York",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 55,
+    "name": "Rust Programming Workshop",
+    "description": "Learn systems programming with Rust.",
+    "date": "2025-07-12T10:00:00",
+    "location": "Dev Academy, Zurich",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 56,
+    "name": "Retail Technology Summit",
+    "description": "Digital transformation in retail.",
+    "date": "2025-09-23T10:00:00",
+    "location": "Business Center, Madrid",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 57,
+    "name": "Testing Strategies Workshop",
+    "description": "Unit, integration, and E2E testing.",
+    "date": "2025-08-03T14:00:00",
+    "location": "QA Center, Warsaw",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 58,
+    "name": "Tech Leadership Retreat",
+    "description": "Executive tech leadership development.",
+    "date": "2025-09-07T09:00:00",
+    "location": "Resort, Lake Tahoe",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 59,
+    "name": "Go Programming Language",
+    "description": "Concurrent programming with Go.",
+    "date": "2025-08-07T14:00:00",
+    "location": "Dev Hub, Bangkok",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 60,
+    "name": "Manufacturing Tech Innovation",
+    "description": "Industry 4.0 and smart manufacturing.",
+    "date": "2025-09-24T10:00:00",
+    "location": "Industrial Park, Stuttgart",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 61,
+    "name": "Web Security Best Practices",
+    "description": "Protect your web applications.",
+    "date": "2025-07-19T10:00:00",
+    "location": "Security Institute, Tel Aviv",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 62,
+    "name": "Tech Mentor Networking",
+    "description": "Connect mentors with mentees.",
+    "date": "2025-08-13T18:00:00",
+    "location": "Community Center, Copenhagen",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 63,
+    "name": "Machine Learning in Production",
+    "description": "Deploy and monitor ML models.",
+    "date": "2025-07-25T14:00:00",
+    "location": "ML Center, Bangalore",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 64,
+    "name": "Smart City Technologies",
+    "description": "IoT and AI for smart cities.",
+    "date": "2025-09-29T10:00:00",
+    "location": "Convention Center, Barcelona",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 65,
+    "name": "Tech Writer Conference",
+    "description": "Best practices in technical writing.",
+    "date": "2025-08-21T09:00:00",
+    "location": "Media Center, Boston",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 66,
+    "name": "Elixir Programming Workshop",
+    "description": "Functional programming with Elixir.",
+    "date": "2025-07-14T10:00:00",
+    "location": "Dev Studio, Prague",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 67,
+    "name": "Logistics & Supply Chain Tech",
+    "description": "Tech solutions for supply chain.",
+    "date": "2025-09-27T10:00:00",
+    "location": "Logistics Hub, Rotterdam",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 68,
+    "name": "Progressive Web Apps",
+    "description": "Build PWAs for better user experience.",
+    "date": "2025-08-10T14:00:00",
+    "location": "Web Center, Seoul",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 69,
+    "name": "Tech Career Fair",
+    "description": "Find your next tech job.",
+    "date": "2025-08-17T10:00:00",
+    "location": "Convention Center, Vancouver",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 70,
+    "name": "Monitoring & Observability",
+    "description": "Monitor applications with Prometheus and Grafana.",
+    "date": "2025-07-11T14:00:00",
+    "location": "DevOps Center, London",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 71,
+    "name": "Environmental Tech Solutions",
+    "description": "Technology for environmental sustainability.",
+    "date": "2025-09-17T10:00:00",
+    "location": "Green Center, Oslo",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 72,
+    "name": "Vue.js Advanced Patterns",
+    "description": "Advanced Vue.js development patterns.",
+    "date": "2025-08-05T14:00:00",
+    "location": "Dev Studio, Prague",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 73,
+    "name": "Tech Angel Investor Summit",
+    "description": "Connect with angel investors.",
+    "date": "2025-09-11T16:00:00",
+    "location": "Investment Hub, Singapore",
+    "category": "Business",
+    "isFeatured": true
+  },
+  {
+    "id": 74,
+    "name": "API Security Workshop",
+    "description": "Secure your APIs from attacks.",
+    "date": "2025-07-13T10:00:00",
+    "location": "Security Center, Amsterdam",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 75,
+    "name": "Automotive Tech Innovation",
+    "description": "Electric and autonomous vehicles.",
+    "date": "2025-09-16T10:00:00",
+    "location": "Convention Center, Detroit",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 76,
+    "name": "CI/CD Pipeline Optimization",
+    "description": "Optimize your deployment pipelines.",
+    "date": "2025-08-27T14:00:00",
+    "location": "DevOps Hub, Austin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 77,
+    "name": "Tech Photography Masterclass",
+    "description": "Photography for tech companies.",
+    "date": "2025-08-23T10:00:00",
+    "location": "Studio, Los Angeles",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 78,
+    "name": "Agile Coaching Workshop",
+    "description": "Coach teams to Agile practices.",
+    "date": "2025-07-09T10:00:00",
+    "location": "Training Center, Frankfurt",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 79,
+    "name": "Tech Recruitment Summit",
+    "description": "Strategies for tech recruitment.",
+    "date": "2025-09-13T09:00:00",
+    "location": "HR Center, Toronto",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 80,
+    "name": "Load Balancing & Scaling",
+    "description": "Scale applications to millions of users.",
+    "date": "2025-08-24T14:00:00",
+    "location": "Infrastructure Hub, Dublin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 81,
+    "name": "Tech Community Leadership",
+    "description": "Lead and grow tech communities.",
+    "date": "2025-07-06T18:00:00",
+    "location": "Community Center, Melbourne",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 82,
+    "name": "Software Licensing Workshop",
+    "description": "Open source and commercial licenses.",
+    "date": "2025-08-30T10:00:00",
+    "location": "Legal Center, San Francisco",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 83,
+    "name": "Climate Tech Initiative",
+    "description": "Tech solutions for climate change.",
+    "date": "2025-09-06T09:00:00",
+    "location": "Convention Center, Oslo",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 84,
+    "name": "Distributed Systems Design",
+    "description": "Design reliable distributed systems.",
+    "date": "2025-07-22T14:00:00",
+    "location": "Tech Academy, Bangalore",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 85,
+    "name": "Tech Legal Issues Seminar",
+    "description": "Legal considerations for tech companies.",
+    "date": "2025-08-31T10:00:00",
+    "location": "Law Center, New York",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 86,
+    "name": "Space Technology Forum",
+    "description": "Commercial space technology.",
+    "date": "2025-09-02T10:00:00",
+    "location": "Convention Center, Houston",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 87,
+    "name": "Tech Product Manager Summit",
+    "description": "Product management in tech.",
+    "date": "2025-08-19T09:00:00",
+    "location": "Business Center, Mountain View",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 88,
+    "name": "Embedded Systems Workshop",
+    "description": "Programming embedded systems.",
+    "date": "2025-07-05T14:00:00",
+    "location": "Tech Lab, Munich",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 89,
+    "name": "Tech Company Culture Summit",
+    "description": "Building great tech company cultures.",
+    "date": "2025-09-04T09:00:00",
+    "location": "Convention Center, San Francisco",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 90,
+    "name": "Batch Processing with Spark",
+    "description": "Big data processing with Apache Spark.",
+    "date": "2025-08-02T14:00:00",
+    "location": "Big Data Center, San Jose",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 91,
+    "name": "Tech Innovation Funding",
+    "description": "How to secure tech funding.",
+    "date": "2025-07-17T16:00:00",
+    "location": "Finance Hub, New York",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 92,
+    "name": "Voice Assistant Development",
+    "description": "Build voice-enabled applications.",
+    "date": "2025-08-08T14:00:00",
+    "location": "AI Center, Seattle",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 93,
+    "name": "Tech Impact on Society",
+    "description": "Social responsibility in tech.",
+    "date": "2025-09-09T10:00:00",
+    "location": "Convention Center, Berlin",
+    "category": "Conference",
+    "isFeatured": true
+  },
+  {
+    "id": 94,
+    "name": "Natural Language Processing",
+    "description": "NLP techniques and applications.",
+    "date": "2025-07-31T14:00:00",
+    "location": "ML Lab, Cambridge",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 95,
+    "name": "Tech Startup Funding Bootcamp",
+    "description": "Prepare for venture capital funding.",
+    "date": "2025-08-28T09:00:00",
+    "location": "Startup Hub, Palo Alto",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 96,
+    "name": "Recommendation Engine Workshop",
+    "description": "Build personalized recommendation systems.",
+    "date": "2025-07-26T14:00:00",
+    "location": "ML Center, San Francisco",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 97,
+    "name": "Tech Ethics & AI Governance",
+    "description": "Governance frameworks for AI systems.",
+    "date": "2025-09-03T10:00:00",
+    "location": "Institute, London",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 98,
+    "name": "Network Security Deep Dive",
+    "description": "Advanced network security concepts.",
+    "date": "2025-08-01T10:00:00",
+    "location": "Security Institute, Zurich",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 99,
+    "name": "Tech Press & Media Event",
+    "description": "Network with tech journalists.",
+    "date": "2025-08-14T17:00:00",
+    "location": "Press Center, Los Angeles",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 100,
+    "name": "Tech HR Summit",
+    "description": "HR strategies for tech companies.",
+    "date": "2025-09-01T09:00:00",
+    "location": "Convention Center, New York",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 101,
+    "name": "Computer Vision Workshop",
+    "description": "Image processing and computer vision.",
+    "date": "2025-07-19T14:00:00",
+    "location": "Vision Lab, Stuttgart",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 102,
+    "name": "Tech IPO Preparation Seminar",
+    "description": "Prepare your tech company for IPO.",
+    "date": "2025-09-10T09:00:00",
+    "location": "Finance Hub, London",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 103,
+    "name": "Code Review Best Practices",
+    "description": "Effective code review processes.",
+    "date": "2025-08-06T14:00:00",
+    "location": "Dev Studio, Berlin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 104,
+    "name": "Tech Sustainability Expo",
+    "description": "Green technology showcase.",
+    "date": "2025-09-19T09:00:00",
+    "location": "Convention Center, Vancouver",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 105,
+    "name": "Edge Computing Summit",
+    "description": "Computing at the edge of networks.",
+    "date": "2025-07-23T10:00:00",
+    "location": "Tech Center, Singapore",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 106,
+    "name": "Tech Mentorship Programs",
+    "description": "Mentoring opportunities in tech.",
+    "date": "2025-08-09T16:00:00",
+    "location": "Education Center, Dublin",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 107,
+    "name": "JSON Web Tokens Security",
+    "description": "JWT security best practices.",
+    "date": "2025-07-14T14:00:00",
+    "location": "Security Hub, Prague",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 108,
+    "name": "Tech Franchise Opportunities",
+    "description": "Franchising tech businesses.",
+    "date": "2025-09-08T10:00:00",
+    "location": "Business Center, Atlanta",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 109,
+    "name": "Real-time Applications Workshop",
+    "description": "WebSockets and real-time data.",
+    "date": "2025-08-12T14:00:00",
+    "location": "Dev Hub, Tokyo",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 110,
+    "name": "Tech Accessibility Standards",
+    "description": "WCAG and accessibility compliance.",
+    "date": "2025-07-28T10:00:00",
+    "location": "Accessibility Center, Boston",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 111,
+    "name": "Venture Capital Networking",
+    "description": "Meet venture capitalists.",
+    "date": "2025-08-15T18:00:00",
+    "location": "Investment Club, San Jose",
+    "category": "Networking",
+    "isFeatured": false
+  },
+  {
+    "id": 112,
+    "name": "Tech Employment Law",
+    "description": "Legal employment issues in tech.",
+    "date": "2025-07-30T10:00:00",
+    "location": "Law Center, San Francisco",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 113,
+    "name": "Metaverse Development",
+    "description": "Building for the metaverse.",
+    "date": "2025-09-05T09:00:00",
+    "location": "Innovation Hub, Los Angeles",
+    "category": "Conference",
+    "isFeatured": false
+  },
+  {
+    "id": 114,
+    "name": "Tech Bug Bounty Programs",
+    "description": "Security vulnerability disclosure.",
+    "date": "2025-08-04T10:00:00",
+    "location": "Security Hub, Tel Aviv",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 115,
+    "name": "Tech Franchise Leadership",
+    "description": "Leading tech franchise networks.",
+    "date": "2025-09-13T10:00:00",
+    "location": "Business School, New York",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 116,
+    "name": "Event-driven Architecture",
+    "description": "Event-driven system design.",
+    "date": "2025-07-29T14:00:00",
+    "location": "Tech Academy, Seattle",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 117,
+    "name": "Tech Patent Strategy",
+    "description": "Protecting intellectual property.",
+    "date": "2025-08-20T10:00:00",
+    "location": "Patent Office, Washington DC",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 118,
+    "name": "Digital Transformation Office",
+    "description": "Leading digital transformation.",
+    "date": "2025-09-14T09:00:00",
+    "location": "Business Center, Chicago",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 119,
+    "name": "Tech Stack Selection",
+    "description": "Choose the right tech stack.",
+    "date": "2025-07-15T14:00:00",
+    "location": "Consulting Hub, Frankfurt",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 120,
+    "name": "Tech Insurance Products",
+    "description": "Cyber insurance for tech companies.",
+    "date": "2025-08-25T10:00:00",
+    "location": "Insurance Center, London",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 121,
+    "name": "Reactive Programming",
+    "description": "Reactive extensions and streams.",
+    "date": "2025-07-24T14:00:00",
+    "location": "Dev Studio, Amsterdam",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 122,
+    "name": "Tech Company Valuation",
+    "description": "Valuation methods for tech startups.",
+    "date": "2025-09-09T14:00:00",
+    "location": "Finance Hub, Silicon Valley",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 123,
+    "name": "Browser APIs Workshop",
+    "description": "Modern browser APIs and capabilities.",
+    "date": "2025-08-03T14:00:00",
+    "location": "Web Lab, Berlin",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 124,
+    "name": "Tech Market Analysis",
+    "description": "Understanding tech market trends.",
+    "date": "2025-08-22T10:00:00",
+    "location": "Research Center, New York",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 125,
+    "name": "Memory Management in Languages",
+    "description": "GC, reference counting, and manual memory.",
+    "date": "2025-07-20T14:00:00",
+    "location": "Low Level Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 126,
+    "name": "Tech Joint Ventures",
+    "description": "Strategic partnerships in tech.",
+    "date": "2025-09-11T10:00:00",
+    "location": "Partnership Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 127,
+    "name": "Dependency Injection Patterns",
+    "description": "DI frameworks and best practices.",
+    "date": "2025-08-07T14:00:00",
+    "location": "Design Patterns Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 128,
+    "name": "Tech Acquisition Strategy",
+    "description": "Acquiring tech companies.",
+    "date": "2025-09-12T10:00:00",
+    "location": "M&A Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 129,
+    "name": "Concurrency Patterns",
+    "description": "Thread-safe programming patterns.",
+    "date": "2025-07-21T14:00:00",
+    "location": "Concurrency Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 130,
+    "name": "Tech Licensing Models",
+    "description": "License agreements for tech products.",
+    "date": "2025-08-29T10:00:00",
+    "location": "Legal Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 131,
+    "name": "Reflection and Metaprogramming",
+    "description": "Advanced language reflection.",
+    "date": "2025-08-09T14:00:00",
+    "location": "Advanced Programming Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 132,
+    "name": "Tech Revenue Models",
+    "description": "Monetization strategies for tech.",
+    "date": "2025-09-15T10:00:00",
+    "location": "Business Model Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 133,
+    "name": "Design Pattern Masterclass",
+    "description": "Gang of Four design patterns.",
+    "date": "2025-07-25T14:00:00",
+    "location": "Design Center",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 134,
+    "name": "Tech Compliance Standards",
+    "description": "ISO and industry compliance.",
+    "date": "2025-08-26T10:00:00",
+    "location": "Compliance Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 135,
+    "name": "Serialization Formats",
+    "description": "JSON, XML, Protocol Buffers, Avro.",
+    "date": "2025-07-18T14:00:00",
+    "location": "Data Formats Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 136,
+    "name": "Tech Merger Integration",
+    "description": "Post-merger integration planning.",
+    "date": "2025-09-16T10:00:00",
+    "location": "Integration Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 137,
+    "name": "Logging and Monitoring",
+    "description": "Structured logging and monitoring systems.",
+    "date": "2025-08-10T14:00:00",
+    "location": "Observability Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 138,
+    "name": "Tech Exit Strategy",
+    "description": "Planning successful tech exits.",
+    "date": "2025-09-17T10:00:00",
+    "location": "Exit Planning Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 139,
+    "name": "Caching Strategies",
+    "description": "Cache optimization techniques.",
+    "date": "2025-07-27T14:00:00",
+    "location": "Performance Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 140,
+    "name": "Tech Board Governance",
+    "description": "Board governance for tech companies.",
+    "date": "2025-08-27T10:00:00",
+    "location": "Governance Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 141,
+    "name": "Message Queues Workshop",
+    "description": "RabbitMQ, Kafka, and message brokers.",
+    "date": "2025-08-11T14:00:00",
+    "location": "Message Systems Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 142,
+    "name": "Tech Due Diligence",
+    "description": "Tech assessment and due diligence.",
+    "date": "2025-09-18T10:00:00",
+    "location": "Assessment Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 143,
+    "name": "Ternary and Tertiary Searches",
+    "description": "Advanced search algorithms.",
+    "date": "2025-07-16T14:00:00",
+    "location": "Algorithm Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 144,
+    "name": "Tech Equity Compensation",
+    "description": "Stock options and equity grants.",
+    "date": "2025-08-28T10:00:00",
+    "location": "HR Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 145,
+    "name": "Functional Programming",
+    "description": "FP principles and paradigms.",
+    "date": "2025-08-13T14:00:00",
+    "location": "FP Studio",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 146,
+    "name": "Tech Debt Management",
+    "description": "Managing technical debt strategically.",
+    "date": "2025-09-19T10:00:00",
+    "location": "Strategy Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 147,
+    "name": "Object-Oriented Design",
+    "description": "OOP principles and best practices.",
+    "date": "2025-07-22T14:00:00",
+    "location": "OOP Studio",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 148,
+    "name": "Tech Reputation Management",
+    "description": "Managing brand reputation online.",
+    "date": "2025-08-29T14:00:00",
+    "location": "PR Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 149,
+    "name": "Code Generation Techniques",
+    "description": "Meta-programming and code generation.",
+    "date": "2025-08-14T14:00:00",
+    "location": "Advanced Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 150,
+    "name": "Tech Partnership Models",
+    "description": "Technology partnership strategies.",
+    "date": "2025-09-20T10:00:00",
+    "location": "Partnership Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 151,
+    "name": "Error Handling Patterns",
+    "description": "Exception handling best practices.",
+    "date": "2025-07-19T14:00:00",
+    "location": "Error Handling Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 152,
+    "name": "Tech Innovation Pipeline",
+    "description": "Managing innovation in tech.",
+    "date": "2025-08-30T10:00:00",
+    "location": "Innovation Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 153,
+    "name": "State Management Workshop",
+    "description": "State management in applications.",
+    "date": "2025-08-15T14:00:00",
+    "location": "Frontend Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 154,
+    "name": "Tech Talent Acquisition",
+    "description": "Recruiting top tech talent.",
+    "date": "2025-09-21T10:00:00",
+    "location": "Recruitment Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 155,
+    "name": "Dependency Management",
+    "description": "Managing software dependencies.",
+    "date": "2025-07-23T14:00:00",
+    "location": "Dependency Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 156,
+    "name": "Tech Workplace Culture",
+    "description": "Building positive tech workplace culture.",
+    "date": "2025-09-01T10:00:00",
+    "location": "Culture Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 157,
+    "name": "Testing Pyramid Strategy",
+    "description": "Optimal testing coverage strategies.",
+    "date": "2025-08-16T14:00:00",
+    "location": "Testing Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 158,
+    "name": "Tech Executive Coaching",
+    "description": "Executive coaching for tech leaders.",
+    "date": "2025-09-02T10:00:00",
+    "location": "Coaching Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 159,
+    "name": "Package Management Workshop",
+    "description": "npm, pip, Maven, NuGet best practices.",
+    "date": "2025-07-24T14:00:00",
+    "location": "Package Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 160,
+    "name": "Tech Skills Assessment",
+    "description": "Assessing technical skills.",
+    "date": "2025-09-03T10:00:00",
+    "location": "Assessment Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 161,
+    "name": "Documentation Best Practices",
+    "description": "Writing excellent documentation.",
+    "date": "2025-08-17T14:00:00",
+    "location": "Documentation Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 162,
+    "name": "Tech Team Building",
+    "description": "Team building for tech teams.",
+    "date": "2025-09-04T14:00:00",
+    "location": "Team Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 163,
+    "name": "Version Control Mastery",
+    "description": "Git and advanced version control.",
+    "date": "2025-07-25T14:00:00",
+    "location": "VCS Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 164,
+    "name": "Tech Innovation Strategy",
+    "description": "Innovation strategy for tech companies.",
+    "date": "2025-09-05T10:00:00",
+    "location": "Strategy Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 165,
+    "name": "Refactoring Techniques",
+    "description": "Safe refactoring strategies.",
+    "date": "2025-08-18T14:00:00",
+    "location": "Code Quality Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 166,
+    "name": "Tech Leadership Development",
+    "description": "Developing tech leaders.",
+    "date": "2025-09-06T10:00:00",
+    "location": "Leadership Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 167,
+    "name": "Performance Profiling",
+    "description": "Profiling and benchmarking.",
+    "date": "2025-07-26T14:00:00",
+    "location": "Performance Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 168,
+    "name": "Tech Sales Enablement",
+    "description": "Sales strategies for tech products.",
+    "date": "2025-09-07T10:00:00",
+    "location": "Sales Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 169,
+    "name": "Build Systems Workshop",
+    "description": "CMake, Maven, Gradle, Bazel.",
+    "date": "2025-08-19T14:00:00",
+    "location": "Build Systems Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 170,
+    "name": "Tech Risk Management",
+    "description": "Managing risks in tech projects.",
+    "date": "2025-09-08T10:00:00",
+    "location": "Risk Management Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 171,
+    "name": "Database Design Workshop",
+    "description": "Designing optimal database schemas.",
+    "date": "2025-07-27T14:00:00",
+    "location": "Database Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 172,
+    "name": "Tech Change Management",
+    "description": "Managing organizational change.",
+    "date": "2025-09-09T10:00:00",
+    "location": "Change Management Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 173,
+    "name": "Debugging Advanced Techniques",
+    "description": "Advanced debugging methods.",
+    "date": "2025-08-20T14:00:00",
+    "location": "Debugging Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 174,
+    "name": "Tech Quality Assurance",
+    "description": "QA strategies for tech products.",
+    "date": "2025-09-10T10:00:00",
+    "location": "QA Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 175,
+    "name": "Internationalization Workshop",
+    "description": "i18n and localization best practices.",
+    "date": "2025-07-28T14:00:00",
+    "location": "I18N Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 176,
+    "name": "Tech Customer Success",
+    "description": "Customer success for tech companies.",
+    "date": "2025-09-11T10:00:00",
+    "location": "Customer Success Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 177,
+    "name": "Accessibility Testing",
+    "description": "Automated and manual accessibility testing.",
+    "date": "2025-08-21T14:00:00",
+    "location": "Accessibility Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 178,
+    "name": "Tech Budget Planning",
+    "description": "Budget planning for tech teams.",
+    "date": "2025-09-12T10:00:00",
+    "location": "Finance Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 179,
+    "name": "Regular Expressions Mastery",
+    "description": "Advanced regex techniques.",
+    "date": "2025-07-29T14:00:00",
+    "location": "Pattern Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 180,
+    "name": "Tech Community Building",
+    "description": "Building developer communities.",
+    "date": "2025-09-13T10:00:00",
+    "location": "Community Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 181,
+    "name": "Compression Techniques",
+    "description": "Data compression algorithms.",
+    "date": "2025-08-22T14:00:00",
+    "location": "Data Science Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 182,
+    "name": "Tech Brand Development",
+    "description": "Brand development for tech companies.",
+    "date": "2025-09-14T10:00:00",
+    "location": "Marketing Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 183,
+    "name": "Unicode and Encoding",
+    "description": "Character encodings and Unicode.",
+    "date": "2025-07-30T14:00:00",
+    "location": "Character Encoding Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 184,
+    "name": "Tech Data Strategy",
+    "description": "Data strategy for tech companies.",
+    "date": "2025-09-15T10:00:00",
+    "location": "Data Strategy Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 185,
+    "name": "Thread Pools and Executors",
+    "description": "Managing concurrent threads.",
+    "date": "2025-08-23T14:00:00",
+    "location": "Concurrency Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 186,
+    "name": "Tech Security Strategy",
+    "description": "Security strategy for tech organizations.",
+    "date": "2025-09-16T10:00:00",
+    "location": "Security Strategy Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 187,
+    "name": "Stream Processing",
+    "description": "Processing large data streams.",
+    "date": "2025-07-31T14:00:00",
+    "location": "Stream Processing Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 188,
+    "name": "Tech Knowledge Management",
+    "description": "Knowledge management in tech.",
+    "date": "2025-09-17T10:00:00",
+    "location": "Knowledge Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 189,
+    "name": "Lazy Evaluation",
+    "description": "Lazy evaluation and generators.",
+    "date": "2025-08-24T14:00:00",
+    "location": "Functional Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 190,
+    "name": "Tech Risk Compliance",
+    "description": "Compliance and risk management.",
+    "date": "2025-09-18T10:00:00",
+    "location": "Compliance Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 191,
+    "name": "Backtracking Algorithms",
+    "description": "Solving problems with backtracking.",
+    "date": "2025-08-01T14:00:00",
+    "location": "Algorithm Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 192,
+    "name": "Tech Mentoring Programs",
+    "description": "Mentoring programs in tech.",
+    "date": "2025-09-19T10:00:00",
+    "location": "Mentoring Center",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 193,
+    "name": "Matrix Operations",
+    "description": "Linear algebra and matrix operations.",
+    "date": "2025-08-25T14:00:00",
+    "location": "Math Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 194,
+    "name": "Tech Workforce Planning",
+    "description": "Workforce planning for tech.",
+    "date": "2025-09-20T10:00:00",
+    "location": "HR Planning Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 195,
+    "name": "Graph Algorithms",
+    "description": "Graph theory and algorithms.",
+    "date": "2025-08-02T14:00:00",
+    "location": "Graph Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 196,
+    "name": "Tech Vendor Management",
+    "description": "Managing technology vendors.",
+    "date": "2025-09-21T10:00:00",
+    "location": "Vendor Management Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 197,
+    "name": "Dynamic Programming",
+    "description": "DP techniques and optimization.",
+    "date": "2025-08-03T14:00:00",
+    "location": "Algorithm Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 198,
+    "name": "Tech Offshore Development",
+    "description": "Managing offshore tech teams.",
+    "date": "2025-09-22T10:00:00",
+    "location": "Global Operations Hub",
+    "category": "Business",
+    "isFeatured": false
+  },
+  {
+    "id": 199,
+    "name": "Combinatorics Algorithms",
+    "description": "Combinatorial problem solving.",
+    "date": "2025-08-04T14:00:00",
+    "location": "Math Lab",
+    "category": "Education",
+    "isFeatured": false
+  },
+  {
+    "id": 200,
+    "name": "Tech Continuous Improvement",
+    "description": "Kaizen and continuous improvement in tech.",
+    "date": "2025-09-23T10:00:00",
+    "location": "Process Improvement Hub",
+    "category": "Business",
+    "isFeatured": false
+  }
+]
