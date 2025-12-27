@@ -1,0 +1,28 @@
+<div class="flex flex-col space-y-2 p-4">
+    <div class="mb-6 px-2">
+        <h2 class="text-xl font-bold text-sky-400">Admin Panel</h2>
+        <p class="text-xs text-slate-500 uppercase tracking-wider">Management</p>
+    </div>
+
+    <NavLink href="/admin" Match="NavLinkMatch.All" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span>📊</span> Dashboard
+    </NavLink>
+    
+    <NavLink href="/admin/events" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span>📅</span> Events
+    </NavLink>
+
+    <NavLink href="/admin/registrations" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span>📝</span> Registrations
+    </NavLink>
+
+    <NavLink href="/admin/attendance" class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-colors">
+        <span>✅</span> Attendance
+    </NavLink>
+
+    <div class="border-t border-slate-700 my-2"></div>
+
+    <NavLink href="/" class="flex items-center gap-3 px-3 py-2 rounded-lg text-red-400 hover:bg-red-900/20 transition-colors">
+        <span>🚪</span> Exit Admin
+    </NavLink>
+</div>
