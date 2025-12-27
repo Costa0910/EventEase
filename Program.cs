@@ -10,6 +10,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 builder.Services.AddScoped<LocalStorageService>();
 builder.Services.AddScoped<EventService>();
-//TODO: Add UserProfileService and RegistrationService here later
+builder.Services.AddScoped<RegistrationService>();
+//TODO: Add UserProfileService
 
 await builder.Build().RunAsync();
