@@ -9,10 +9,12 @@
         </p>
         <p class="text-sm text-slate-400">This action cannot be undone.</p>
         <div class="flex justify-end gap-3 mt-6">
-            <button @onclick="OnCancel" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">
+            <button @onclick="OnCancel"
+                    class="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition">
                 Cancel
             </button>
-            <button @onclick="HandleDelete" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg transition">
+            <button @onclick="HandleDelete"
+                    class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg transition">
                 Delete Event
             </button>
         </div>
@@ -31,5 +33,6 @@
         await EventService.DeleteEventAsync(EventId);
         await OnDelete.InvokeAsync();
     }
+
 }
 
