@@ -1,0 +1,133 @@
+@page "/profile"
+@using EventEase.Models
+@using EventEase.Services
+@inject UserProfileService ProfileService
+@inject EventService EventService
+@inject RegistrationService RegistrationService
+
+<div class="max-w-4xl mx-auto space-y-8">
+    <h1 class="text-3xl font-bold">My Profile</h1>
+
+    <div class="bg-slate-800 p-6 rounded-xl border border-slate-700">
+        <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+            <span>⚙️</span> Settings
+        </h2>
+        <EditForm Model="_profile" OnValidSubmit="SaveProfile">
+            <DataAnnotationsValidator/>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-slate-400 mb-1">Full Name</label>
+                    <InputText @bind-Value="_profile.FullName"
+                               class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-400 mb-1">Email</label>
+                    <InputText @bind-Value="_profile.Email"
+                               class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white"/>
+                </div>
+                <div>
+                    <label class="block text-sm text-slate-400 mb-1">Theme Preference</label>
+                    <InputSelect @bind-Value="_profile.PreferredTheme"
+                                 class="w-full input-surface rounded p-2">
+                        <option value="dark">Dark Mode</option>
+                        <option value="light">Light Mode</option>
+                        <option value="system">System Default</option>
+                    </InputSelect>
+                </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button type="submit" class="bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 rounded-lg font-medium">
+                    Save Changes
+                </button>
+            </div>
+        </EditForm>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <div class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <span class="text-pink-400">♥</span> Saved Events
+            </h2>
+            @if (_savedEventList.Any())
+            {
+                <div class="grid gap-3">
+                    @foreach (var evt in _savedEventList)
+                    {
+                        <div
+                            class="bg-slate-800 p-4 rounded-lg border border-slate-700 flex justify-between items-center">
+                            <div>
+                                <h4 class="font-bold text-white">@evt.Name</h4>
+                                <p class="text-xs text-slate-400">@evt.Date.ToShortDateString()</p>
+                            </div>
+                            <a href="/events/@evt.Id" class="text-sky-400 text-sm hover:underline">View</a>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-slate-500 italic">No saved events yet.</p>
+            }
+        </div>
+
+        <div class="space-y-4">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <span>🎫</span> My Registrations
+            </h2>
+            @if (_myRegistrations.Any())
+            {
+                <div class="grid gap-3">
+                    @foreach (var reg in _myRegistrations)
+                    {
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                            <h4 class="font-bold text-white">
+                                @(GetEventName(reg.EventId))
+                            </h4>
+                            <p class="text-xs text-slate-400 flex justify-between mt-1">
+                                <span>@reg.NumberOfAttendees Attendees</span>
+                                <span>@reg.Timestamp.ToShortDateString()</span>
+                            </p>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-slate-500 italic">You haven't registered for any events.</p>
+            }
+        </div>
+
+    </div>
+</div>
+
+@code {
+    private UserProfileModel _profile = new();
+    private List<EventModel> _allEvents = [];
+    private List<EventModel> _savedEventList = [];
+    private List<RegistrationModel> _myRegistrations = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _profile = await ProfileService.GetProfileAsync();
+        _allEvents = await EventService.GetEventsAsync();
+
+        _savedEventList = _allEvents
+            .Where(e => _profile.SavedEvents.Contains(e.Id))
+            .ToList();
+
+        _myRegistrations = await RegistrationService.GetRegistrationsAsync();
+    }
+
+    private async Task SaveProfile()
+    {
+        await ProfileService.SaveProfileAsync(_profile);
+        //TODO Optional: Show toast notification
+    }
+
+    private string GetEventName(int eventId)
+    {
+        return _allEvents.FirstOrDefault(e => e.Id == eventId)?.Name ?? "Unknown Event";
+    }
+
+}
