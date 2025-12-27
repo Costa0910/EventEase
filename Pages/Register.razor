@@ -1,0 +1,62 @@
+@page "/register/{EventId:int}"
+@using EventEase.Models
+@using EventEase.Services
+@inject EventService EventService
+@inject RegistrationService RegistrationService
+@inject NavigationManager Nav
+
+<div class="max-w-xl mx-auto bg-slate-900 p-8 rounded-xl border border-slate-800">
+    <h2 class="text-2xl font-bold mb-6">Register for @_evt?.Name</h2>
+
+    <EditForm Model="_registration" OnValidSubmit="HandleRegistration">
+        <DataAnnotationsValidator />
+        
+        <div class="mb-4">
+            <label class="block text-sm text-slate-400 mb-1">Full Name</label>
+            <InputText @bind-Value="_registration.FullName" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white" />
+            <ValidationMessage For="@(() => _registration.FullName)" class="text-red-500 text-sm mt-1" />
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm text-slate-400 mb-1">Email</label>
+            <InputText @bind-Value="_registration.Email" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white" />
+            <ValidationMessage For="@(() => _registration.Email)" class="text-red-500 text-sm mt-1" />
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-sm text-slate-400 mb-1">Number of Attendees</label>
+            <InputNumber min="1" @bind-Value="_registration.NumberOfAttendees" class="w-full bg-slate-950 border border-slate-700 rounded p-2 text-white" />
+            <ValidationMessage For="@(() => _registration.NumberOfAttendees)" class="text-red-500 text-sm mt-1" />
+        </div>
+
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-white py-3 rounded-lg font-bold mt-4">
+            Confirm Registration
+        </button>
+    </EditForm>
+</div>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+    private EventModel? _evt;
+    private readonly RegistrationModel _registration = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _evt = await EventService.GetEventByIdAsync(EventId);
+        if (_evt == null)
+        {
+            // Handle event not found scenario
+            Nav.NavigateTo("/");
+            return;
+        }
+        _registration.EventId = EventId;
+    }
+
+    private async Task HandleRegistration()
+    {
+        // TODO: Inject RegistrationService and call SaveAsync(registration)
+        await RegistrationService.CreateAsync(_registration);
+        
+        Nav.NavigateTo("/attendance");
+    }
+}
