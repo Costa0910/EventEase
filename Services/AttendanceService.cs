@@ -50,7 +50,7 @@ public class AttendanceService(LocalStorageService storage)
     public async Task TogglePresenceAsync(Guid registrationId, int eventId)
     {
         var list = await GetAllAsync();
-        
+
         var record = list.FirstOrDefault(a => a.RegistrationId == registrationId);
 
         if (record == null)
@@ -71,7 +71,7 @@ public class AttendanceService(LocalStorageService storage)
             record.IsPresent = !record.IsPresent;
             record.CheckInTime = record.IsPresent ? DateTime.Now : null;
         }
-        
+
         await storage.SetItemAsync(Key, list);
     }
 }
