@@ -1,0 +1,75 @@
+@using EventEase.Services
+@inject ToastService ToastService
+
+<div class="fixed z-50 top-4 right-4 space-y-3 w-80">
+    @foreach (var toast in _toasts)
+    {
+        <div class="flex items-start gap-3 p-4 rounded-lg border shadow-lg @GetBg(toast.Level) animate-fade-in">
+            <div class="text-xl">@GetIcon(toast.Level)</div>
+            <div class="flex-1">
+                <div class="font-semibold text-white">@toast.Title</div>
+                @if (!string.IsNullOrWhiteSpace(toast.Message))
+                {
+                    <div class="text-sm text-slate-300">@toast.Message</div>
+                }
+            </div>
+            <button class="text-slate-300 hover:text-white" @onclick="() => Dismiss(toast)">✕</button>
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<ToastMessage> _toasts = [];
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += AddToast;
+        ToastService.OnClear += ClearAll;
+    }
+
+    private void AddToast(ToastMessage toast)
+    {
+        _toasts.Add(toast);
+        StateHasChanged();
+
+        var duration = toast.Duration ?? TimeSpan.FromSeconds(4);
+        _ = AutoDismissAsync(toast, duration);
+    }
+
+    private async Task AutoDismissAsync(ToastMessage toast, TimeSpan duration)
+    {
+        await Task.Delay(duration);
+        Dismiss(toast);
+    }
+
+    private void Dismiss(ToastMessage toast)
+    {
+        if (_toasts.Remove(toast))
+        {
+            StateHasChanged();
+        }
+    }
+
+    private void ClearAll()
+    {
+        _toasts.Clear();
+        StateHasChanged();
+    }
+
+    private string GetBg(ToastLevel level) => level switch
+    {
+        ToastLevel.Success => "bg-green-900/40 border-green-700",
+        ToastLevel.Warning => "bg-yellow-900/40 border-yellow-700",
+        ToastLevel.Error => "bg-red-900/40 border-red-700",
+        _ => "bg-slate-900/60 border-slate-700"
+    };
+
+    private string GetIcon(ToastLevel level) => level switch
+    {
+        ToastLevel.Success => "✅",
+        ToastLevel.Warning => "⚠️",
+        ToastLevel.Error => "⛔",
+        _ => "ℹ️"
+    };
+}
+
