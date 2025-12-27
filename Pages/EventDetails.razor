@@ -1,0 +1,41 @@
+@page "/events/{Id:int}"
+@using EventEase.Models
+@using EventEase.Services
+@inject EventService EventService
+
+@if (_evt == null)
+{
+    <div class="text-center mt-10">Loading or Event Not Found...</div>
+}
+else
+{
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+        <h1 class="text-3xl font-bold text-sky-400 mb-2">@_evt.Name</h1>
+        <div class="flex gap-4 text-slate-400 text-sm mb-6 border-b border-slate-800 pb-4">
+            <span>📅 @_evt.Date.ToLongDateString()</span>
+            <span>📍 @_evt.Location</span>
+            <span>🏷 @_evt.Category</span>
+        </div>
+        
+        <p class="text-lg leading-relaxed text-slate-300 mb-8">@_evt.Description</p>
+
+        <div class="flex gap-3">
+            <a href="/register/@_evt.Id" class="bg-sky-500 hover:bg-sky-400 text-white px-6 py-3 rounded-lg font-semibold">
+                Register Now
+            </a>
+            <a href="/events" class="px-6 py-3 border border-slate-600 rounded-lg text-slate-300 hover:bg-slate-800">
+                Back
+            </a>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private EventModel? _evt;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _evt = await EventService.GetEventByIdAsync(Id);
+    }
+}

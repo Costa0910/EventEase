@@ -1,0 +1,62 @@
+@using EventEase.Components.Shared
+@using EventEase.Components.Events
+@using EventEase.Models
+@using EventEase.Services
+@inject EventService EventService
+
+<Modal IsOpen="IsOpen" Title="@_modalTitle" OnClose="@OnCancel">
+    @if (_editingEvent != null)
+    {
+        <AdminEventEditor Model="@_editingEvent" OnSave="@HandleSave" OnCancel="@OnCancel" />
+    }
+</Modal>
+
+@code {
+    [Parameter] public bool IsOpen { get; set; }
+    [Parameter] public EventModel? EventToEdit { get; set; }
+    [Parameter] public EventCallback OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private EventModel? _editingEvent;
+    private string _modalTitle = string.Empty;
+
+    protected override void OnParametersSet()
+    {
+        if (IsOpen)
+        {
+            if (EventToEdit == null)
+            {
+                // Create mode
+                _editingEvent = new EventModel { Date = DateTime.Now.AddDays(7) };
+                _modalTitle = "Create New Event";
+            }
+            else
+            {
+                // Edit mode - clone the event
+                _editingEvent = new EventModel
+                {
+                    Id = EventToEdit.Id,
+                    Name = EventToEdit.Name,
+                    Description = EventToEdit.Description,
+                    Date = EventToEdit.Date,
+                    Location = EventToEdit.Location,
+                    Category = EventToEdit.Category,
+                    IsFeatured = EventToEdit.IsFeatured
+                };
+                _modalTitle = "Edit Event";
+            }
+        }
+        else
+        {
+            _editingEvent = null;
+        }
+    }
+
+    private async Task HandleSave()
+    {
+        if (_editingEvent == null) return;
+        await EventService.SaveEventAsync(_editingEvent);
+        await OnSave.InvokeAsync();
+    }
+}
+

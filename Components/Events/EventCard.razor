@@ -1,0 +1,15 @@
+@using EventEase.Models
+<div class="bg-slate-800 border border-slate-700 rounded-xl p-5 hover:translate-y-[-2px] transition-all shadow-lg">
+    <h3 class="text-lg font-bold text-sky-300 mb-2">@Event.Name</h3>
+    <div class="text-slate-400 text-sm mb-4">
+        <p>📅 @Event.Date.ToShortDateString()</p>
+        <p>📍 @Event.Location</p>
+    </div>
+    <a href="/events/@Event.Id" class="inline-block bg-sky-600 text-white px-4 py-2 rounded-md text-sm hover:bg-sky-500">
+        View Details
+    </a>
+</div>
+
+@code {
+    [Parameter] public required EventModel Event { get; set; }
+}
