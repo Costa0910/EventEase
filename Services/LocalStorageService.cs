@@ -1,7 +1,7 @@
-namespace EventEase.Services;
-
-using Microsoft.JSInterop;
 using System.Text.Json;
+using Microsoft.JSInterop;
+
+namespace EventEase.Services;
 
 public class LocalStorageService(IJSRuntime js)
 {
@@ -15,5 +15,10 @@ public class LocalStorageService(IJSRuntime js)
     {
         var json = await js.InvokeAsync<string?>("localStorage.getItem", key);
         return json == null ? default : JsonSerializer.Deserialize<T>(json);
+    }
+    
+    public async Task RemoveItemAsync(string key)
+    {
+        await js.InvokeVoidAsync("localStorage.removeItem", key);
     }
 }
