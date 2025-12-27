@@ -1,0 +1,117 @@
+@page "/admin/attendance"
+@layout AdminLayout
+@using EventEase.Models
+@using EventEase.Services
+@inject EventService EventService
+@inject RegistrationService RegistrationService
+@inject AttendanceService AttendanceService
+
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Attendance Management</h1>
+</div>
+
+<div class="bg-slate-900 p-4 rounded-xl border border-slate-800 mb-6 flex gap-4 items-center">
+    <label class="text-slate-400 font-medium">Select Event:</label>
+    <select @bind="SelectedEventId" class="bg-slate-950 border border-slate-700 text-white rounded p-2 flex-1">
+        <option value="0">-- Select an Event --</option>
+        @foreach (var evt in _events)
+        {
+            <option value="@evt.Id">@evt.Name (@evt.Date.ToShortDateString())</option>
+        }
+    </select>
+</div>
+
+@if (SelectedEventId > 0)
+{
+    <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden">
+        @if (!FilteredRegistrations.Any())
+        {
+            <div class="p-8 text-center text-slate-500">
+                No registrations found for this event.
+            </div>
+        }
+        else
+        {
+            <table class="w-full text-left">
+                <thead class="bg-slate-900 text-slate-400 text-xs uppercase">
+                    <tr>
+                        <th class="p-4">Attendee</th>
+                        <th class="p-4">Email</th>
+                        <th class="p-4 text-center">Status</th>
+                        <th class="p-4 text-right">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700">
+                    @foreach (var reg in FilteredRegistrations)
+                    {
+                        var isPresent = IsCheckedIn(reg.RegistrationId);
+                        <tr class="@(isPresent ? "bg-green-900/10" : "") transition">
+                            <td class="p-4 font-medium text-white">@reg.FullName</td>
+                            <td class="p-4 text-slate-400">@reg.Email</td>
+                            <td class="p-4 text-center">
+                                @if (isPresent)
+                                {
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        Present
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800">
+                                        Absent
+                                    </span>
+                                }
+                            </td>
+                            <td class="p-4 text-right">
+                                <button @onclick="() => ToggleAttendance(reg)" 
+                                        class="px-4 py-2 rounded-lg text-sm font-bold transition-colors @(isPresent ? "bg-red-500/20 text-red-400 hover:bg-red-500/30" : "bg-green-600 hover:bg-green-500 text-white")">
+                                    @(isPresent ? "Mark Absent" : "Check In")
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+}
+
+@code {
+    private List<EventModel> _events = [];
+    private List<RegistrationModel> _registrations = [];
+    private List<AttendanceModel> _attendance = [];
+
+    private int _selectedEventId;
+    private int SelectedEventId
+    {
+        get => _selectedEventId;
+        set
+        {
+            _selectedEventId = value;
+            // No explicit refresh hook; filtered properties re-evaluate on render.
+        }
+    }
+
+    private IEnumerable<RegistrationModel> FilteredRegistrations =>
+        _registrations.Where(r => r.EventId == SelectedEventId);
+
+    protected override async Task OnInitializedAsync()
+    {
+        _events = await EventService.GetEventsAsync();
+        _registrations = await RegistrationService.GetRegistrationsAsync();
+        _attendance = await AttendanceService.GetAllAsync();
+    }
+
+    private bool IsCheckedIn(Guid regId)
+    {
+        var record = _attendance.FirstOrDefault(a => a.RegistrationId == regId);
+        return record is { IsPresent: true };
+    }
+
+    private async Task ToggleAttendance(RegistrationModel reg)
+    {
+        await AttendanceService.TogglePresenceAsync(reg.RegistrationId, reg.EventId);
+        _attendance = await AttendanceService.GetAllAsync();
+    }
+}
+
