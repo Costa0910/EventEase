@@ -1,15 +1,30 @@
 ﻿@inherits LayoutComponentBase
+@using EventEase.Services
+@implements IDisposable
+@inject StateContainer State
+@inject UserProfileService ProfileService
 
-<div class="min-h-screen bg-slate-950 text-slate-100 font-sans">
-    <header class="border-b border-slate-800 bg-slate-900 p-4 sticky top-0 z-10">
+<div data-theme="@State.CurrentUserProfile.PreferredTheme"
+     class="min-h-screen font-sans transition-colors duration-300 bg-[var(--bg)] text-[var(--text)]">
+
+    <header class="border-b p-4 sticky top-0 z-10 transition-colors duration-300 bg-[var(--surface)] border-[var(--border)] shadow-sm">
         <div class="max-w-5xl mx-auto flex justify-between items-center">
-            <h1 class="text-xl font-bold text-sky-400">EventEase</h1>
-            <nav class="space-x-4 text-sm">
-                <NavLink href="" Match="NavLinkMatch.All" class="hover:text-sky-400">Home</NavLink>
-                <NavLink href="events" class="hover:text-sky-400">Events</NavLink>
-                <NavLink href="attendance" class="hover:text-sky-400">Attendance</NavLink>
-                <NavLink href="profile" class="hover:text-sky-400">Profile</NavLink>
-            </nav>
+            <h1 class="text-xl font-bold text-[var(--accent)]">EventEase</h1>
+            <div class="flex items-center gap-6 text-sm">
+                <nav class="space-x-4">
+                    <NavLink href="" Match="NavLinkMatch.All" class="nav-link-theme">Home</NavLink>
+                    <NavLink href="events" class="nav-link-theme">Events</NavLink>
+                    <NavLink href="attendance" class="nav-link-theme">Attendance</NavLink>
+                </nav>
+                <NavLink href="profile" class="flex items-center gap-2 nav-link-theme">
+                    <span class="opacity-70">👤</span>
+                    <span class="font-medium">
+                        @(string.IsNullOrEmpty(State.CurrentUserProfile.FullName) 
+                            ? "Guest" 
+                            : State.CurrentUserProfile.FullName)
+                    </span>
+                </NavLink>
+            </div>
         </div>
     </header>
 
@@ -17,3 +32,16 @@
         @Body
     </main>
 </div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        State.OnChange += StateHasChanged;
+        await ProfileService.GetProfileAsync();
+    }
+
+    public void Dispose()
+    {
+        State.OnChange -= StateHasChanged;
+    }
+}
