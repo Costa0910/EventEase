@@ -5,9 +5,12 @@
         <p>📅 @Event.Date.ToShortDateString()</p>
         <p>📍 @Event.Location</p>
     </div>
-    <a href="/events/@Event.Id" class="inline-block bg-sky-600 text-white px-4 py-2 rounded-md text-sm hover:bg-sky-500">
-        View Details
-    </a>
+    <div class="flex items-center justify-between">
+        <a href="/events/@Event.Id" class="inline-block bg-sky-600 text-white p-2 rounded-md text-sm hover:bg-sky-500">
+            View Details
+        </a>
+        <SaveEventButton EventId="@Event.Id"/>
+    </div>
 </div>
 
 @code {

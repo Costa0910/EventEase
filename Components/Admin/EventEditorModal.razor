@@ -1,5 +1,5 @@
-@using EventEase.Components.Shared
 @using EventEase.Components.Events
+@using EventEase.Components.Shared
 @using EventEase.Models
 @using EventEase.Services
 @inject EventService EventService
@@ -7,7 +7,7 @@
 <Modal IsOpen="IsOpen" Title="@_modalTitle" OnClose="@OnCancel">
     @if (_editingEvent != null)
     {
-        <AdminEventEditor Model="@_editingEvent" OnSave="@HandleSave" OnCancel="@OnCancel" />
+        <AdminEventEditor Model="@_editingEvent" OnSave="@HandleSave" OnCancel="@OnCancel"/>
     }
 </Modal>
 
@@ -58,5 +58,6 @@
         await EventService.SaveEventAsync(_editingEvent);
         await OnSave.InvokeAsync();
     }
+
 }
 

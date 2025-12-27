@@ -1,8 +1,7 @@
+using System.Net.Http.Json;
 using EventEase.Models;
 
 namespace EventEase.Services;
-
-using System.Net.Http.Json;
 
 public class EventService(LocalStorageService storage, HttpClient http)
 {
@@ -19,7 +18,7 @@ public class EventService(LocalStorageService storage, HttpClient http)
             events = await http.GetFromJsonAsync<List<EventModel>>("sample-data/events.json");
             await storage.SetItemAsync(Key, events);
         }
-        
+
         return events ?? [];
     }
 
@@ -28,7 +27,7 @@ public class EventService(LocalStorageService storage, HttpClient http)
         var events = await GetEventsAsync();
         return events.FirstOrDefault(e => e.Id == id);
     }
-    
+
     // Create or Update an event
     public async Task SaveEventAsync(EventModel evt)
     {
