@@ -2,12 +2,12 @@
     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
         <span class="text-slate-500">🔍</span>
     </div>
-    <input type="text" 
-           @bind="SearchTerm" 
+    <input type="text"
+           @bind="SearchTerm"
            @bind:event="oninput"
            @onkeyup="HandleKeyUp"
            class="block w-full pl-10 pr-3 py-2 border border-slate-700 rounded-lg leading-5 bg-slate-900 text-slate-300 placeholder-slate-500 focus:outline-none focus:bg-slate-950 focus:border-sky-500 transition duration-150 ease-in-out sm:text-sm"
-           placeholder="Search events..." />
+           placeholder="Search events..."/>
 </div>
 
 @code {
@@ -25,11 +25,9 @@
         }
     }
 
-    [Parameter]
-    public EventCallback<string> SearchTermChanged { get; set; }
+    [Parameter] public EventCallback<string> SearchTermChanged { get; set; }
 
-    [Parameter]
-    public EventCallback OnSearch { get; set; }
+    [Parameter] public EventCallback OnSearch { get; set; }
 
     private async Task HandleKeyUp(KeyboardEventArgs e)
     {
@@ -43,4 +41,5 @@
             await OnSearch.InvokeAsync();
         }
     }
+
 }

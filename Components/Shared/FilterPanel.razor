@@ -1,8 +1,10 @@
-<div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col md:flex-row gap-4 items-end md:items-center">
-    
+<div
+    class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex flex-col md:flex-row gap-4 items-end md:items-center">
+
     <div class="w-full md:w-auto">
         <label class="block text-xs font-medium text-slate-400 mb-1">Category</label>
-        <select @bind="SelectedCategory" @bind:after="OnCategoryChange" class="w-full bg-slate-950 border border-slate-700 text-white rounded-md text-sm p-2">
+        <select @bind="SelectedCategory" @bind:after="OnCategoryChange"
+                class="w-full bg-slate-950 border border-slate-700 text-white rounded-md text-sm p-2">
             <option value="">All Categories</option>
             @foreach (var cat in Categories)
             {
@@ -13,7 +15,8 @@
 
     <div class="w-full md:w-auto">
         <label class="block text-xs font-medium text-slate-400 mb-1">Location</label>
-        <select @bind="SelectedLocation" @bind:after="OnLocationChange" class="w-full bg-slate-950 border border-slate-700 text-white rounded-md text-sm p-2">
+        <select @bind="SelectedLocation" @bind:after="OnLocationChange"
+                class="w-full bg-slate-950 border border-slate-700 text-white rounded-md text-sm p-2">
             <option value="">All Locations</option>
             @foreach (var loc in Locations)
             {
@@ -30,7 +33,7 @@
 @code {
     [Parameter] public List<string> Categories { get; set; } = [];
     [Parameter] public List<string> Locations { get; set; } = [];
-    
+
     [Parameter] public EventCallback<string> OnCategorySelected { get; set; }
     [Parameter] public EventCallback<string> OnLocationSelected { get; set; }
     [Parameter] public EventCallback OnResetFilters { get; set; }
@@ -47,11 +50,12 @@
     {
         await OnLocationSelected.InvokeAsync(SelectedLocation);
     }
-    
+
     private async Task OnReset(MouseEventArgs e)
     {
         SelectedCategory = "";
         SelectedLocation = "";
         await OnResetFilters.InvokeAsync();
     }
+
 }
