@@ -1,0 +1,40 @@
+@using EventEase.Services
+@inject UserProfileService ProfileService
+@inject ToastService ToastService
+
+<button @onclick="ToggleSave"
+        class="group flex items-center gap-2 px-3 py-1 rounded-full transition-colors @(_isSaved ? "bg-pink-500/10 text-pink-400" : "bg-slate-800 text-slate-400 hover:text-white")">
+    <span class="text-xl">@(_isSaved ? "♥" : "♡")</span>
+    @if (ShowLabel)
+    {
+        <span class="text-sm font-medium">@(_isSaved ? "Saved" : "Save")</span>
+    }
+</button>
+
+@code {
+    [Parameter] public int EventId { get; set; }
+    [Parameter] public bool ShowLabel { get; set; } = true;
+
+    private bool _isSaved;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _isSaved = await ProfileService.IsEventSavedAsync(EventId);
+    }
+
+    private async Task ToggleSave(MouseEventArgs e)
+    {
+        await ProfileService.ToggleSavedEventAsync(EventId);
+        _isSaved = !_isSaved;
+        var message = _isSaved ? "Event saved to your profile." : "Event removed from your saved list.";
+        if (_isSaved) 
+        {
+            ToastService.ShowSuccess(message);
+        }
+        else
+        {
+            ToastService.ShowInfo(message);
+        }
+    }
+
+}
